@@ -1,0 +1,15 @@
+{
+  "name": "session-memory",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Claude Code 会话记忆插件，支持按项目检索、恢复、软删除与审计。",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:data-layer": "node --test tests/*.test.mjs",
+    "session": "node ./scripts/session-cli.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

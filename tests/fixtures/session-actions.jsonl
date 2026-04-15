@@ -1,0 +1,3 @@
+{"type":"session.pin","sessionId":"ses_alpha","at":"2026-04-15T09:10:00.000Z"}
+{"type":"session.delete","sessionId":"ses_beta","at":"2026-04-15T10:10:00.000Z","reason":"cleanup"}
+{"type":"session.restore","sessionId":"ses_beta","at":"bad-date"}

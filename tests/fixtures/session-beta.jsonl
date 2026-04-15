@@ -1,0 +1,5 @@
+{"type":"user","sessionId":"ses_beta","timestamp":"2026-04-15T10:00:00.000Z","projectPath":"C:/workspace/agent-office/sub","content":[{"text":"查看 beta 状态"},{"text":"并输出结果"}]}
+{"type":"assistant","timestamp":"2026-04-15T10:00:01.000Z","content":{"text":"处理中"}}
+{"type":"tool_use","timestamp":"2026-04-15T10:00:02.000Z","tool":{"name":"Grep"}}
+{"type":"tool_result","timestamp":"2026-04-15T10:00:03.000Z","tool_input":{"sessionId":"ses_alpha"}}
+{"type":"session_error","timestamp":"2026-04-15T10:00:04.000Z"}

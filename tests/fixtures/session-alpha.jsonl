@@ -1,0 +1,5 @@
+{"type":"user","sessionId":"ses_alpha","timestamp":"2026-04-15T09:00:00.000Z","projectPath":"C:/workspace/agent-office","content":"请恢复 alpha 会话"}
+{"type":"assistant","timestamp":"2026-04-15T09:00:01.000Z","content":"收到"}
+{"type":"tool_use","timestamp":"2026-04-15T09:00:02.000Z","toolName":"Read"}
+{"type":"tool_result","timestamp":"2026-04-15T09:00:03.000Z","tool_output":{"sessionId":"ses_linked"}}
+{"type":"session_completed","timestamp":"2026-04-15T09:00:04.000Z"}

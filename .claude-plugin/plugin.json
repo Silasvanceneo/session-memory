@@ -1,0 +1,8 @@
+{
+  "name": "session-memory",
+  "description": "按项目检索、恢复、软删除 Claude 会话历史的完整插件。",
+  "version": "0.1.0",
+  "author": {
+    "name": "ssx"
+  }
+}
