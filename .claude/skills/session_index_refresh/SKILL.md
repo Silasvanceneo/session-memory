@@ -13,5 +13,5 @@ allowed-tools: Bash(node:*)
 - `project-root` => 当前工作目录
 
 ```!
-node "${CLAUDE_PLUGIN_ROOT}/scripts/session-command-bridge.mjs" index_refresh "$1"
+node "${CLAUDE_SKILL_DIR}/../session_memory/_shared/session-command-bridge.mjs" index_refresh "$1"
 ```

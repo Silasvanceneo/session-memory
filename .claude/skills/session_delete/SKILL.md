@@ -11,5 +11,5 @@ allowed-tools: Bash(node:*)
 默认写入当前项目下 `.claude-plugin/data`。
 
 ```!
-node "${CLAUDE_PLUGIN_ROOT}/scripts/session-command-bridge.mjs" delete "$1" "$2" "$3" "$4"
+node "${CLAUDE_SKILL_DIR}/../session_memory/_shared/session-command-bridge.mjs" delete "$1" "$2" "$3" "$4"
 ```

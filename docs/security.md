@@ -4,8 +4,8 @@
 
 The repository currently includes these safety measures:
 
-1. **Fixed positional arguments in plugin commands**
-   - slash commands no longer forward raw `$ARGUMENTS`
+1. **Fixed positional arguments in command entrypoints**
+   - skills no longer forward raw `$ARGUMENTS`
 
 2. **Bridge action whitelist**
    - only known actions are mapped to CLI subcommands
@@ -29,4 +29,4 @@ The current implementation is oriented toward usability. For stricter production
 
 ## Data Boundary Reminder
 
-This plugin operates on local filesystem data. Review what you expose through `--json` if you plan to integrate it with other automation layers.
+This project operates on local filesystem data. Review what you expose through `--json` if you plan to integrate it with other automation layers.

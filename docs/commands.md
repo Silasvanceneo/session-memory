@@ -1,5 +1,11 @@
 # Commands Guide
 
+## Overview
+
+当前仓库的命令入口已经统一迁移到 `.claude/skills/session_*`。
+
+这些命令在安装到 `~/.claude/skills/` 后，可以直接在 Claude Code 中全局使用。
+
 ## Navigation
 
 ### `/session_memory`
@@ -40,7 +46,7 @@ Refresh the current project's Claude session index cache.
 
 ## Important Distinction
 
-There are two separate data paths in this plugin:
+There are two separate data paths in this project:
 
 1. **Project plugin data path**
    - used by list/delete/restore/alias/pin commands
@@ -51,3 +57,15 @@ There are two separate data paths in this plugin:
    - built from Claude session directories in the user home
 
 `/session_index_refresh` does not directly change what `/session_list` shows.
+
+## Installation Note
+
+If you want these commands globally available, install the repository skills with:
+
+```bash
+node ./scripts/install-global-skills.mjs
+```
+
+See also:
+- `docs/global-skills-guide.md`
+- `docs/plugin-guide.md`

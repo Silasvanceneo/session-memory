@@ -9,5 +9,7 @@ dist/
 Thumbs.db
 .env
 .env.*
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/skills/**
 .claude-plugin/data/

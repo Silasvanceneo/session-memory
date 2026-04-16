@@ -9,5 +9,5 @@ allowed-tools: Bash(node:*)
 执行安全桥接层，运行固定子命令 `records pin`。
 
 ```!
-node "${CLAUDE_PLUGIN_ROOT}/scripts/session-command-bridge.mjs" pin "$1" "$2"
+node "${CLAUDE_SKILL_DIR}/../session_memory/_shared/session-command-bridge.mjs" pin "$1" "$2"
 ```

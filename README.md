@@ -2,15 +2,10 @@
 
 > A Claude Code plugin for local session memory, aliasing, pinning, restore flows, and project-scoped session indexing.
 
-`session-memory` 是一个面向 Claude Code 的本地插件，提供两类能力：
+`session-memory` 当前同时维护两种分发形态：
 
-- **项目会话数据管理**：list / delete / restore / alias / pin
-- **Claude 会话索引刷新**：为当前项目刷新会话索引缓存
-
-它适合作为：
-- 日常本地会话管理工具
-- Claude Code 插件开发示例
-- 后续继续扩展 hooks / skills / agents 的基础插件骨架
+- **插件版**：保留 `.claude-plugin/plugin.json`，适合继续作为 Claude Code plugin 包演进
+- **全局 skills 版**：通过 `.claude/skills/session_*` 安装到 `~/.claude/skills/`，适合在所有项目里直接使用 `/session_*`
 
 ---
 
@@ -40,11 +35,43 @@ pnpm install
 pnpm test
 ```
 
+### Install global Claude skills
+
+```bash
+node ./scripts/install-global-skills.mjs
+```
+
+安装后会把仓库里的 `session_*` skills 同步到 `~/.claude/skills/`，并删除旧的 `~/.claude/commands/session_*.md`。安装完成后重开 Claude Code 会话即可直接使用 `/session_list`、`/session_restore` 等全局命令。
+
 ### Check CLI help
 
 ```bash
 node ./scripts/session-cli.mjs help
 ```
+
+---
+
+## Distribution Modes
+
+### Plugin mode
+
+适合：
+- 要保留正式插件包形态
+- 后续继续扩展 hooks / agents / bin
+- 接受插件安装与插件分发流程
+
+See:
+- [Plugin Guide](docs/plugin-guide.md)
+
+### Global skills mode
+
+适合：
+- 想在所有项目里直接使用 `/session_*`
+- 不想依赖插件命名空间
+- 希望通过 `~/.claude/skills/` 统一管理个人命令
+
+See:
+- [Global Skills Guide](docs/global-skills-guide.md)
 
 ---
 
@@ -112,6 +139,8 @@ node ./scripts/session-cli.mjs index refresh --json
 
 Detailed docs have been moved out of the homepage README:
 
+- [Plugin Guide](docs/plugin-guide.md)
+- [Global Skills Guide](docs/global-skills-guide.md)
 - [Commands Guide](docs/commands.md)
 - [CLI Guide](docs/cli.md)
 - [Security Notes](docs/security.md)
@@ -123,10 +152,25 @@ Detailed docs have been moved out of the homepage README:
 
 ```text
 .
+├── .claude/
+│   └── skills/
+│       ├── session_memory/
+│       │   ├── SKILL.md
+│       │   └── _shared/
+│       ├── session_list/
+│       ├── session_delete/
+│       ├── session_restore/
+│       ├── session_index_refresh/
+│       ├── session_alias_set/
+│       ├── session_alias_remove/
+│       ├── session_alias_resolve/
+│       ├── session_pin/
+│       └── session_unpin/
 ├── .claude-plugin/
 │   └── plugin.json
-├── commands/
+├── docs/
 ├── scripts/
+│   ├── install-global-skills.mjs
 │   ├── session-cli.mjs
 │   ├── session-command-bridge.mjs
 │   └── lib/
@@ -160,6 +204,12 @@ Run all tests:
 
 ```bash
 node --test tests/*.test.mjs
+```
+
+Global skills installer coverage:
+
+```bash
+node --test tests/global-skills.test.mjs
 ```
 
 Current status:

@@ -45,52 +45,13 @@ test('plugin manifest keeps minimal valid metadata', async () => {
   assert.equal('commands' in manifest, false)
 })
 
-test('session_memory command documents separated data and index workflows', async () => {
-  const commandPath = path.join(projectRoot, 'commands', 'session_memory.md')
-  const content = await readText(commandPath)
+test('plugin guide explains plugin packaging path without root commands directory', async () => {
+  const guidePath = path.join(projectRoot, 'docs', 'plugin-guide.md')
+  const content = await readText(guidePath)
 
-  assert.match(content, /项目会话数据链路/)
-  assert.match(content, /Claude 会话索引链路/)
-  assert.match(content, /\/session_alias_resolve/)
-  assert.match(content, /\/session_pin/)
-  assert.match(content, /\/session_index_refresh/)
-})
-
-test('session_list command uses compact project-default arguments', async () => {
-  const content = await readText(path.join(projectRoot, 'commands', 'session_list.md'))
-  assert.match(content, /argument-hint: \[json:true\|false\]/)
-  assert.match(content, /session-command-bridge\.mjs" list "\$1"/)
-})
-
-test('session_delete command uses project-default arguments', async () => {
-  const content = await readText(path.join(projectRoot, 'commands', 'session_delete.md'))
-  assert.match(content, /<session-id> \[reason\] \[force:true\|false\] \[json:true\|false\]/)
-  assert.match(content, /session-command-bridge\.mjs" delete "\$1" "\$2" "\$3" "\$4"/)
-})
-
-test('session_restore command uses project-default arguments', async () => {
-  const content = await readText(path.join(projectRoot, 'commands', 'session_restore.md'))
-  assert.match(content, /session-command-bridge\.mjs" restore "\$1" "\$2"/)
-})
-
-test('session_index_refresh command uses default home and project root', async () => {
-  const content = await readText(path.join(projectRoot, 'commands', 'session_index_refresh.md'))
-  assert.match(content, /默认使用/)
-  assert.match(content, /session-command-bridge\.mjs" index_refresh "\$1"/)
-})
-
-test('alias and pin commands exist with compact arguments', async () => {
-  const setContent = await readText(path.join(projectRoot, 'commands', 'session_alias_set.md'))
-  const removeContent = await readText(path.join(projectRoot, 'commands', 'session_alias_remove.md'))
-  const resolveContent = await readText(path.join(projectRoot, 'commands', 'session_alias_resolve.md'))
-  const pinContent = await readText(path.join(projectRoot, 'commands', 'session_pin.md'))
-  const unpinContent = await readText(path.join(projectRoot, 'commands', 'session_unpin.md'))
-
-  assert.match(setContent, /<alias> <session-id>/)
-  assert.match(removeContent, /<alias>/)
-  assert.match(resolveContent, /<value>/)
-  assert.match(pinContent, /<session-id>/)
-  assert.match(unpinContent, /<session-id>/)
+  assert.match(content, /\.claude-plugin\/plugin\.json/)
+  assert.match(content, /不再依赖仓库根目录 `commands\/` 目录暴露命令/)
+  assert.match(content, /docs\/global-skills-guide\.md/)
 })
 
 test('bridge rejects unsupported action', async () => {
@@ -128,3 +89,4 @@ test('bridge accepts alias resolve action', async () => {
   const payload = JSON.parse(result.stdout)
   assert.equal(payload.value, 'latest')
 })
+

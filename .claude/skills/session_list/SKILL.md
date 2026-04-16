@@ -11,5 +11,5 @@ allowed-tools: Bash(node:*)
 默认读取当前项目下 `.claude-plugin/data`。
 
 ```!
-node "${CLAUDE_PLUGIN_ROOT}/scripts/session-command-bridge.mjs" list "$1"
+node "${CLAUDE_SKILL_DIR}/../session_memory/_shared/session-command-bridge.mjs" list "$1"
 ```
